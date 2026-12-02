@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find nearby suppliers for everyday electronic parts and components.">
+  <title>PartLink — Local electronic suppliers</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="PartLink home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      PartLink
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#suppliers">Find suppliers</a>
+      <a class="nav-cta" href="#list-shop">List your shop</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> YOUR NEIGHBOURHOOD ELECTRONICS DIRECTORY</p>
+        <h1>Small parts.<br><span>Nearby people.</span></h1>
+        <p class="hero-description">Find the electronic bits you need from local shops. Browse what's in stock and get in touch directly.</p>
+        <a class="button button-light" href="#suppliers">Explore local suppliers <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="chip">
+          <span class="chip-label">PART</span>
+          <span class="chip-center">↗</span>
+          <span class="chip-label">LINK</span>
+        </div>
+        <span class="art-spark spark-one">✳</span>
+        <span class="art-spark spark-two">+</span>
+      </div>
+      <div class="hero-note"><span>01</span> Made for the little things that keep big ideas going.</div>
+    </section>
+
+    <section class="directory section-wrap" id="suppliers">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE LOCAL DIRECTORY</p>
+          <h2>Find your next <span>small part.</span></h2>
+        </div>
+        <p class="section-intro">Browse nearby independent suppliers and contact them directly about availability.</p>
+      </div>
+
+      <div class="search-panel">
+        <label class="search-field">
+          <span class="field-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search suppliers or products</span>
+          <input id="search-input" type="search" placeholder="Try “LED”, “resistor” or a shop name">
+        </label>
+        <label class="category-field">
+          <span class="visually-hidden">Filter by category</span>
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <option value="Components">Components</option>
+            <option value="Power">Power</option>
+            <option value="Tools">Tools</option>
+            <option value="Cables">Cables</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="results-bar">
+        <p id="results-count" aria-live="polite"></p>
+        <span class="location-label"><span aria-hidden="true">⌖</span> Pune, Maharashtra</span>
+      </div>
+      <div class="supplier-grid" id="supplier-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No matches yet. Try another search or category.</p>
+      <p class="demo-note">Sample directory for demonstration. Update the listings with real local supplier details before publishing.</p>
+    </section>
+
+    <section class="list-section" id="list-shop">
+      <div class="list-inner">
+        <div class="list-copy">
+          <p class="eyebrow">FOR LOCAL SHOPS</p>
+          <h2>Got useful little things?</h2>
+          <p>Add a product to this directory so nearby makers know where to find it. Your listing is saved only in this browser.</p>
+        </div>
+        <form class="listing-form" id="listing-form">
+          <div class="form-row">
+            <label>Shop name<input name="shop" required maxlength="50" placeholder="e.g. City Electronics"></label>
+            <label>Your area<input name="location" required maxlength="50" placeholder="e.g. Camp, Pune"></label>
+          </div>
+          <div class="form-row">
+            <label>Product<input name="product" required maxlength="60" placeholder="e.g. 5mm red LED"></label>
+            <label>Category
+              <select name="category" required>
+                <option value="Components">Components</option>
+                <option value="Power">Power</option>
+                <option value="Tools">Tools</option>
+                <option value="Cables">Cables</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Price (₹)<input name="price" type="number" min="1" step="1" required placeholder="e.g. 10"></label>
+            <label>Contact email<input name="email" type="email" required maxlength="100" placeholder="you@yourshop.in"></label>
+          </div>
+          <button class="button button-dark" type="submit">Add my listing <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">P</span> PartLink</a>
+    <p>A simple directory bringing local shops and curious makers closer.</p>
+    <span>Built for the neighbourhood <span aria-hidden="true">✳</span></span>
+  </footer>
+</body>
+</html>
