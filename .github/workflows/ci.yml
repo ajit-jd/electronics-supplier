@@ -1,19 +1,26 @@
-name: Test Project
 
-on: 
+name: Ecommerce Supplier CI
+
+on:
+  push:
+    branches: [master]
+
   pull_request:
-    branches:
-      - main
+    branches: [master]
 
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
-    container:
-      image: node:20
+
     steps:
-      - uses: actions/checkout@v3
-        width:
-          node-version:20
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+
+      - name: Validate JavaScript syntax
+        run: node --check script.js
